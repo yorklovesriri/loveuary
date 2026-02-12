@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Riri, Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff69b4, #ffd1dc);
+      font-family: 'Comic Sans MS', Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff0f6;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(255,105,180,0.4);
+      max-width: 360px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff1493;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+    }
+
+    button {
+      margin: 15px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .yes {
+      background-color: #ff1493;
+      color: white;
+    }
+
+    .yes:hover {
+      transform: scale(1.15);
+      background-color: #ff007f;
+    }
+
+    .no {
+      background-color: #ffc0cb;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 22px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>💗 Riri 💗</h1>
+  <p>
+    Serious question alert 🚨<br><br>
+    Will you be my Valentine? 💕<br>
+    (Choose wisely 😌)
+  </p>
+
+  <button class="yes" onclick="yesClicked()">YES 💖</button>
+  <button class="no" id="noBtn">NO 🙈</button>
+
+  <p style="margin-top:20px;font-size:14px;">
+    — from York 💌
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="text-align:center;">
+        <h1 style="color:white;">SHE SAID YES!!! 😭💖</h1>
+        <p style="color:white;font-size:20px;">
+          Riri, you just made York the happiest person alive 💞<br>
+          Valentine’s Day is officially ours 🌹😌
+        </p>
+      </div>
+    `;
+    createHearts();
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 40; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["💖","💕","💗","💘"][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+    }
+  }
+</script>
+
+</body>
+</html>
